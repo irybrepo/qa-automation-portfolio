@@ -1,68 +1,69 @@
-# Playwright Test Automation Portfolio (TypeScript)
+# QA Automation Portfolio: Playwright and TypeScript
 
-Automated End-to-End (E2E) UI tests for the [Swag Labs](https://saucedemo.com) e-commerce web application, built with **Playwright** and **TypeScript** using the **Page Object Model (POM)** design pattern.
+This project contains automated UI tests for **Swag Labs** (https://saucedemo.com).
+Swag Labs is a demo online store where users can log in, browse products, add items to a shopping cart, and complete orders.
 
-## Tech Stack
+## Tools Used
 
-- **TypeScript** — strongly-typed programming language built on JavaScript
-- **Playwright Test (`@playwright/test`)** — browser automation framework and built-in test runner
-- **HTML Reporter & Trace Viewer** — built-in interactive test reporting and step-by-step execution traces
-- **GitHub Actions** — CI/CD pipeline for automated test execution on push
+- **TypeScript**: programming language
+- **Playwright**: tool for browser automation and test execution
+- **Page Object Model (POM)**: pattern to separate page elements from test steps
+- **GitHub Actions**: automatic test runs on every code push
 
 ## Project Structure
 
 ```text
-├── .github/workflows/playwright.yml  # CI/CD pipeline configuration
-├── pages/                            # Page Object Model (UI locators & actions)
-│   ├── LoginPage.ts                  # Authorization page interactions
-│   ├── InventoryPage.ts              # Product catalog & cart badge actions
-│   ├── CartPage.ts                   # Shopping cart verification & checkout trigger
-│   └── CheckoutPage.ts               # Shipping form, order summary & confirmation
-├── tests/                            # Automated test suites
-│   ├── login.spec.ts                 # Smoke test for user authentication
-│   └── e2e-purchase.spec.ts          # Full End-to-End purchase flow
-├── playwright.config.ts              # Playwright configuration (baseURL, browser, reporting)
-└── package.json                      # Project dependencies and scripts
+├── .github/workflows/playwright.yml  # Automatic test runs on GitHub
+├── pages/                            # Page elements and actions
+│   ├── LoginPage.ts                  # Login form and button
+│   ├── InventoryPage.ts              # Product catalog and cart icon
+│   ├── CartPage.ts                   # Shopping cart items and checkout button
+│   └── CheckoutPage.ts               # Shipping form and order confirmation
+├── tests/                            # Test scenarios
+│   ├── login.spec.ts                 # User login test
+│   └── e2e-purchase.spec.ts          # Full item purchase flow
+├── playwright.config.ts              # Project settings
+└── package.json                      # Installed packages
 ```
 
-## Covered Test Scenarios (Manual QA Logic -> Automation)
+## What Is Tested
 
-### 1. User Authorization (`tests/login.spec.ts`)
-* **Goal:** Verify that a registered user can log into the store with valid credentials.
-* **Preconditions:** User is on the Swag Labs login page (`/`).
+### 1. User Login (`tests/login.spec.ts`)
+* **Goal:** Check that user can log in with valid data.
 * **Steps:**
-  1. Enter valid username (`standard_user`) and password (`secret_sauce`).
-  2. Click the **Login** button.
-* **Expected Result:** User is successfully authenticated and redirected to the product catalog (`/inventory.html`).
+  1. Open Swag Labs login page.
+  2. Enter valid username (`standard_user`) and password (`secret_sauce`).
+  3. Click **Login**.
+* **Expected Result:** Product catalog page opens (`/inventory.html`).
 
-### 2. E2E Item Purchase Flow (`tests/e2e-purchase.spec.ts`)
-* **Goal:** Validate the complete critical user journey from logging in to completing an order.
-* **Preconditions:** User has valid credentials (`standard_user`) and the shopping cart is empty.
-* **Steps & Verifications:**
-  1. **Authorization:** Log in with valid credentials -> *Verify redirect to `/inventory.html`.*
-  2. **Add to Cart:** Add *Sauce Labs Backpack* to the cart -> *Verify cart badge counter displays `1`.*
-  3. **Cart Review:** Open the shopping cart (`/cart.html`) -> *Verify `Sauce Labs Backpack` is listed in the cart and click **Checkout**.*
-  4. **Checkout Information:** Fill in shipping details (`John`, `Doe`, `12345`) and click **Continue** -> *Verify transition to order overview (`/checkout-step-two.html`).*
-  5. **Order Completion:** Click **Finish** -> *Verify redirect to `/checkout-complete.html` and confirmation message `"Thank you for your order!"`.*
+### 2. Full Purchase Flow (`tests/e2e-purchase.spec.ts`)
+* **Goal:** Check complete user journey from login to order confirmation.
+* **Steps:**
+  1. Log in with valid username and password.
+  2. Add *Sauce Labs Backpack* to cart and check that cart counter shows `1`.
+  3. Open cart and verify *Sauce Labs Backpack* is inside.
+  4. Click **Checkout**, fill in first name, last name, and postal code, then click **Continue**.
+  5. Click **Finish**.
+* **Expected Result:** Order confirmation page opens with text `"Thank you for your order!"`.
 
 ## How to Run Locally
 
-1. **Install dependencies:**
+1. Install packages:
    ```bash
    npm install
    ```
 
-2. **Run all tests (headless mode):**
+2. Run tests in background:
    ```bash
    npx playwright test
    ```
 
-3. **Run tests in headed mode (visible browser):**
+3. Run tests with visible browser:
    ```bash
    npx playwright test --headed
    ```
 
-4. **Open interactive HTML report:**
+4. Open test report:
    ```bash
    npx playwright show-report
    ```
