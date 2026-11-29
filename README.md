@@ -1,12 +1,12 @@
 # QA Automation Portfolio: Playwright and TypeScript
 
-This project contains automated UI tests for **Swag Labs** (https://saucedemo.com).
-Swag Labs is a demo online store where users can log in, browse products, add items to a shopping cart, and complete orders.
+This project contains automated UI and API tests written in **TypeScript** with **Playwright**.
+UI tests cover **Swag Labs** (`saucedemo.com`), a demo online store where users can log in, browse products, add items to a cart, and complete orders.
 
 ## Tools Used
 
 - **TypeScript**: programming language
-- **Playwright**: tool for browser automation and test execution
+- **Playwright**: tool for browser automation, API requests, and test execution
 - **Page Object Model (POM)**: pattern to separate page elements from test steps
 - **GitHub Actions**: automatic test runs on every code push
 
@@ -21,7 +21,8 @@ Swag Labs is a demo online store where users can log in, browse products, add it
 │   └── CheckoutPage.ts               # Shipping form and order confirmation
 ├── tests/                            # Test scenarios
 │   ├── login.spec.ts                 # User login test
-│   └── e2e-purchase.spec.ts          # Full item purchase flow
+│   ├── e2e-purchase.spec.ts          # Full item purchase flow
+│   └── api-users.spec.ts             # API test for user data
 ├── playwright.config.ts              # Project settings
 └── package.json                      # Installed packages
 ```
@@ -52,6 +53,17 @@ Swag Labs is a demo online store where users can log in, browse products, add it
 
 **Expected Result:** Order confirmation page opens with text `"Thank you for your order!"`.
 
+### 3. Users API Check (`tests/api-users.spec.ts`)
+
+**Goal:** Check that user data endpoint returns valid status and user details.
+
+**Steps:**
+1. Send GET request to `/users/1` endpoint.
+2. Check response status code.
+3. Read JSON body and check `id` and `firstName` fields.
+
+**Expected Result:** Response status is `200`, user ID is `1`, and first name is `Emily`.
+
 ## How to Run Locally
 
 1. Install packages:
@@ -59,7 +71,7 @@ Swag Labs is a demo online store where users can log in, browse products, add it
    npm install
    ```
 
-2. Run tests in background:
+2. Run all tests in background:
    ```bash
    npx playwright test
    ```
