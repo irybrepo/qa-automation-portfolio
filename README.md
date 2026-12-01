@@ -1,4 +1,4 @@
-# QA Automation Portfolio: Playwright and TypeScript
+# QA Automation Portfolio: Playwright/TypeScript
 
 This project contains automated UI and API tests written in **TypeScript** with **Playwright**.
 UI tests cover **Swag Labs** (`saucedemo.com`), a demo online store where users can log in, browse products, add items to a cart, and complete orders.
