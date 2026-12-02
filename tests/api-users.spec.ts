@@ -1,4 +1,3 @@
-cat << 'EOF' > tests/api-users.spec.ts
 import { test, expect } from '@playwright/test';
 
 test.describe('REST API Users & Products Tests', () => {
@@ -45,4 +44,3 @@ test.describe('REST API Users & Products Tests', () => {
     expect(typeof productBody.price).toBe('number');
   });
 });
-EOF
