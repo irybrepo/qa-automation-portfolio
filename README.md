@@ -37,3 +37,10 @@ npx playwright test tests/api-users.spec.ts
 # Open HTML report
 npx playwright show-report
 ```
+
+## Run in Docker
+
+```bash
+docker build -t qa-playwright-tests .
+docker run --rm --ipc=host qa-playwright-tests
+```
