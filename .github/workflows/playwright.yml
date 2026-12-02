@@ -25,3 +25,13 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+
+  docker-tests:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build Playwright Docker image
+      run: docker build -t qa-playwright-tests .
+    - name: Run Playwright tests in Docker
+      run: docker run --rm --ipc=host qa-playwright-tests
