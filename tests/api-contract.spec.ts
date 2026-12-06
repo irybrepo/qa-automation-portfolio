@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test';
-import { ItemsListContractSchema, ItemContractSchema } from '../schemas/api.schemas';
+import {
+  ProductsResponseContractSchema,
+  ProductContractSchema,
+  ErrorResponseSchema,
+} from '../schemas/api.schemas';
 
 test.describe('API Contract & Schema Validation', () => {
-  // Replace with your actual API base URL if needed
-  const BASE_API_URL = 'https://fakestoreapi.com';
+  const BASE_API_URL = 'https://dummyjson.com';
   const SLA_THRESHOLD_MS = 3000;
 
-  test('GET /products - matches strict JSON contract and SLA', async ({ request }) => {
+  test('GET /products - matches paginated JSON contract and SLA', async ({ request }) => {
     const startTime = Date.now();
-    const response = await request.get(`${BASE_API_URL}/products`);
+    const response = await request.get(`${BASE_API_URL}/products?limit=10`);
     const responseTime = Date.now() - startTime;
 
     // 1. Validate HTTP status and headers
@@ -20,7 +23,7 @@ test.describe('API Contract & Schema Validation', () => {
 
     // 3. Validate JSON response against Zod contract schema
     const body = await response.json();
-    const validation = ItemsListContractSchema.safeParse(body);
+    const validation = ProductsResponseContractSchema.safeParse(body);
 
     if (!validation.success) {
       console.error('Contract validation errors:', validation.error.format());
@@ -36,11 +39,23 @@ test.describe('API Contract & Schema Validation', () => {
     expect(response.headers()['content-type']).toContain('application/json');
 
     const body = await response.json();
-    const validation = ItemContractSchema.safeParse(body);
+    const validation = ProductContractSchema.safeParse(body);
 
     if (!validation.success) {
       console.error('Contract validation errors:', validation.error.format());
     }
+
+    expect(validation.success).toBe(true);
+  });
+
+  test('GET /products/999999 - returns 404 with valid error contract', async ({ request }) => {
+    const response = await request.get(`${BASE_API_URL}/products/999999`);
+
+    expect(response.status()).toBe(404);
+    expect(response.headers()['content-type']).toContain('application/json');
+
+    const body = await response.json();
+    const validation = ErrorResponseSchema.safeParse(body);
 
     expect(validation.success).toBe(true);
   });
