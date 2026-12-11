@@ -1,9 +1,15 @@
 name: Playwright Tests
+
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    # Runs once a week on Monday at 08:00 UTC (10:00 EET)
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
 jobs:
   test:
     timeout-minutes: 60
@@ -27,6 +33,7 @@ jobs:
         retention-days: 30
 
   docker-tests:
+    if: github.event_name != 'schedule'
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
