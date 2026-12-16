@@ -1,6 +1,6 @@
 # QA Automation Portfolio
 
-End-to-end UI + REST API test automation suite built with **Playwright** / **TypeScript**. Covers core e-Commerce user flows alongside public REST API contract verification.
+End-to-end UI, REST API test automation suite built with **Playwright**/**TypeScript**.<br/>Covers core e-Commerce business logic and user flows alongside public REST API contract verification.
 
 **UI Target.** e-Commerce web site covering product catalog, shopping cart, full checkout flows. [SauceDemo ›](https://saucedemo.com)<br/>
 **API Target.** RESTful service for user management with token authentication. [DummyJSON ›](https://dummyjson.com)
@@ -21,7 +21,7 @@ End-to-end UI + REST API test automation suite built with **Playwright** / **Typ
 * **CRUD Operations.** Full lifecycle execution (**GET**, **POST**, **PUT**, **DELETE**) for user resources with status code and payload assertions.
 * **Contract Validation.** Strict JSON schema enforcement using **Zod** inside [/schemas ›](https://github.com/irybrepo/qa-automation-portfolio/tree/main/schemas) to catch breaking API changes early.
 * **SLA Thresholds.** Response time assertions failing tests when endpoints exceed acceptable latency limits.
-<br/>
+---
 
 ## Architecture
 
@@ -38,11 +38,10 @@ Built on **Page Object Model** to separate UI locators from test logic, paired w
 
 
 
-<br/>
 
 ## Running Tests
 
-**Local Execution.**
+**Local Execution:**
 ```bash
 npm ci
 npx playwright install --with-deps
@@ -58,7 +57,7 @@ npx playwright test tests/api-contract.spec.ts
 npx playwright show-report
 ```
 
-**Docker Execution.**
+**Docker Execution:**
 ```bash
 docker build -t qa-playwright-tests .
 docker run --rm --ipc=host qa-playwright-tests
