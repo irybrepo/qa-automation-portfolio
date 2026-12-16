@@ -1,42 +1,48 @@
-# QA Automation Portfolio - Playwright/TypeScript
-End-to-end UI and REST API test automation suite built with **Playwright** and **TypeScript**. Covers core e-commerce user flows alongside public REST API contract verification.
+# QA Automation Portfolio
 
-**Test objects:**
-* **UI:** [SauceDemo](https://saucedemo.com) - e-commerce web application (product catalog, shopping cart, checkout flow).
-* **API:** [DummyJSON](https://dummyjson.com) - RESTful service for user management with token-based authentication.
+End-to-end UI + REST API test automation suite built with **Playwright** / **TypeScript**. Covers core e-Commerce user flows alongside public REST API contract verification.
 
-### Test Coverage
+**UI Target.** e-Commerce web site covering product catalog, shopping cart, full checkout flows. [SauceDemo ›](https://saucedemo.com)<br/>
+**API Target.** RESTful service for user management with token authentication. [DummyJSON ›](https://dummyjson.com)
 
-**1. End-to-End UI (`tests/e2e-purchase.spec.ts`)**
-* **Authentication & Access Control:** Login flows for standard or locked-out users, validation of error states on invalid credentials.
-* **Catalog & Sorting:** Product filtering or sorting by price and name with DOM re-render verification.
-* **Cart Management:** Adding or removing items, state persistence across page reloads, total price calculation including tax.
-* **Checkout Flow:** Full purchase lifecycle from shipping details input to order confirmation.
-* **Network Resilience:** Simulating HTTP 500 server errors with API latency spikes via `page.route` network interception.
+<br/>
 
-**2. REST API (`tests/api-users.spec.ts`, `tests/api-contract.spec.ts`)**
-* **Auth & Security:** Bearer token authentication with access control checks (`401`/`403` responses on missing or invalid tokens).
-* **CRUD Operations:** Full lifecycle testing (`GET`, `POST`, `PATCH`, `DELETE`) for user resources, verifying status codes alongside payload consistency.
-* **Contract Validation:** Strict JSON schema with data type assertions using **Zod** (`schemas/`) to catch breaking API changes early.
-* **SLA Thresholds:** Response time assertions failing tests if endpoints exceed acceptable latency limits.
+## Test Coverage
 
-### Architecture (Structure)
+**End-to-End UI** - [tests/e2e-purchase.spec.ts ›](https://github.com/irybrepo/qa-automation-portfolio/blob/main/tests/e2e-purchase.spec.ts)
+* **Authentication/Access.** Standard or locked-out user logins paired with error validation on invalid credentials.
+* **Catalog Sorting.** Product ordering by price or name with immediate DOM re-render checks.
+* **Cart Management.** Item addition or removal with state persistence across reloads and tax calculation checks.
+* **Checkout Flow.** Full purchase lifecycle from shipping details input through final order confirmation.
+* **Network Resilience.** HTTP **500** error simulation with API latency spikes via `page.route` interception.
 
-Built on **Page Object Model** (`pages/`) to separate UI locators from test logic, paired with **Custom Fixtures** (`fixtures/`) for isolated test state with pre-authenticated session injection.
+**REST API** - [tests/api-users.spec.ts ›](https://github.com/irybrepo/qa-automation-portfolio/blob/main/tests/api-users.spec.ts) , [tests/api-contract.spec.ts ›](https://github.com/irybrepo/qa-automation-portfolio/blob/main/tests/api-contract.spec.ts)
+* **Auth/Security.** Bearer token verification with **401** or **403** checks on missing or invalid tokens.
+* **CRUD Operations.** Full lifecycle execution (**GET**, **POST**, **PUT**, **DELETE**) for user resources with status code and payload assertions.
+* **Contract Validation.** Strict JSON schema enforcement using **Zod** inside [/schemas ›](https://github.com/irybrepo/qa-automation-portfolio/tree/main/schemas) to catch breaking API changes early.
+* **SLA Thresholds.** Response time assertions failing tests when endpoints exceed acceptable latency limits.
+<br/>
 
-```text
-├── .github/workflows/   # GitHub Actions CI pipeline (test execution & HTML report artifacts)
-├── fixtures/            # Custom fixtures (auth state, page object initialization)
-├── pages/               # Page Object classes (Login, Inventory, Cart, Checkout)
-├── schemas/             # Zod schemas for API contract validation
-├── tests/               # E2E UI, API, contract test suites
-├── Dockerfile           # Containerized test runner setup
-└── playwright.config.ts # Browser, retry, reporter configuration
-```
+## Architecture
 
-### Running Tests
+Built on **Page Object Model** to separate UI locators from test logic, paired with **Custom Fixtures** for isolated test state with pre-authenticated session injection.
 
-**Locally:**
+
+📁 [/fixtures ›](https://github.com/irybrepo/qa-automation-portfolio/tree/main/fixtures) Custom fixtures for auth state and page object initialization.<br/>
+📁 [/pages ›](https://github.com/irybrepo/qa-automation-portfolio/tree/main/pages) Page Object classes covering Login, Inventory, Cart, Checkout flows.<br/>
+📁 [/schemas ›](https://github.com/irybrepo/qa-automation-portfolio/tree/main/schemas) Zod schemas for API contract validation.<br/>
+📁 [/tests ›](https://github.com/irybrepo/qa-automation-portfolio/tree/main/tests) E2E UI alongside API and contract test suites.<br/><br/>
+📄 [Dockerfile ›](https://github.com/irybrepo/qa-automation-portfolio/blob/main/Dockerfile) Containerized test runner setup for isolated execution.<br/>
+📄 [playwright.config.ts ›](https://github.com/irybrepo/qa-automation-portfolio/blob/main/playwright.config.ts) Browser targets, retry policies, or reporter settings.<br/>
+📄 [playwright.yml ›](https://github.com/irybrepo/qa-automation-portfolio/blob/main/.github/workflows/playwright.yml) GitHub Actions CI pipeline and HTML report artifacts.<br/>
+
+
+
+<br/>
+
+## Running Tests
+
+**Local Execution.**
 ```bash
 npm ci
 npx playwright install --with-deps
@@ -52,10 +58,8 @@ npx playwright test tests/api-contract.spec.ts
 npx playwright show-report
 ```
 
-**Via Docker:**
+**Docker Execution.**
 ```bash
 docker build -t qa-playwright-tests .
 docker run --rm --ipc=host qa-playwright-tests
-```
-
 ```
