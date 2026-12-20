@@ -4,8 +4,7 @@ End-to-end UI, REST API test automation suite built with **Playwright**/**TypeSc
 
 **UI Target.** e-Commerce web site covering product catalog, shopping cart, full checkout flows. [SauceDemo ›](https://saucedemo.com)<br/>
 **API Target.** RESTful service for user management with token authentication. [DummyJSON ›](https://dummyjson.com)
-
-<br/>
+<img width="860" alt="image_d30ea13d" src="https://github.com/user-attachments/assets/88abc566-8b12-4de6-a241-439af6b7f239" />
 
 ## Test Coverage
 
